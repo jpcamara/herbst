@@ -5,8 +5,6 @@ module Herbst
     class Parser < ::Slim::Parser
       DIRECTIVE: Regexp
 
-      # Rails reads strict locals from the template source, so a Slim comment like `/# locals: (...)`
-      # declares them. Like Rails, the locals can continue on the following lines.
       STRICT_LOCALS: Regexp
 
       attr_reader dropped_directives: Array[[ Integer, String ]]

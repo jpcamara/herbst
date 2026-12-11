@@ -253,9 +253,6 @@ module Herbst
         [*comment_nodes(comment), control(block_code(code), keyword(code), children, clauses, depth)]
       end
 
-      # Slim accepts the first clause on the `- case` line, as in `- case value when 1`. The lines indented
-      # under it are that clause's body, so they move into a clause of their own.
-      #
       #: (String, untyped, Array[untyped]) -> [String, untyped, Array[untyped]]
       def inline_clause(code, content, clause_items)
         node = Prism.parse("#{code}\nend").value.statements.body.first
@@ -452,7 +449,6 @@ module Herbst
 
         return ["[#{code}].join(\" \")", nil, opening] if builder
 
-        # Code that isn't an Array literal may or may not return an Array, so it's wrapped in one.
         list = Prism.parse(code).value.statements.body.first.is_a?(Prism::ArrayNode) ? code : "[#{code}]"
 
         ["#{list}.flatten.map(&:to_s).reject(&:empty?).join(\" \")", nil, opening]
