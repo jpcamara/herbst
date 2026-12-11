@@ -25,7 +25,7 @@ module Herbst
 
     #: (String) -> String
     def self.format(source)
-      run("-", stdin_data: source)
+      join_case_clauses(run("-", stdin_data: source))
     end
 
     #: (Array[String]) -> Array[String]
@@ -37,7 +37,30 @@ module Herbst
 
         run(directory, chdir: directory) unless paths.empty?
 
-        paths.map { |path| File.read(path, encoding: Encoding::UTF_8) }
+        paths.map { |path| join_case_clauses(File.read(path, encoding: Encoding::UTF_8)) }
+      end
+    end
+
+    #: (String) -> String
+    def self.join_case_clauses(erb)
+      document = Herb.parse(erb, track_whitespace: true).value
+      return erb unless IdentityPrinter.print(document) == erb
+
+      CaseClauses.new.visit(document)
+      IdentityPrinter.print(document)
+    end
+
+    class CaseClauses < Herb::Visitor
+      #: (Herb::AST::ERBCaseNode) -> void
+      def visit_erb_case_node(node)
+        node.children.reject! { |child| child.is_a?(Herb::AST::HTMLTextNode) || child.is_a?(Herb::AST::WhitespaceNode) }
+        super
+      end
+
+      #: (Herb::AST::ERBCaseMatchNode) -> void
+      def visit_erb_case_match_node(node)
+        node.children.reject! { |child| child.is_a?(Herb::AST::HTMLTextNode) || child.is_a?(Herb::AST::WhitespaceNode) }
+        super
       end
     end
 

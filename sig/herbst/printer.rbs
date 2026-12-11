@@ -19,6 +19,17 @@ module Herbst
     # : (Array[String]) -> Array[String]
     def self.format_all: (Array[String]) -> Array[String]
 
+    # : (String) -> String
+    def self.join_case_clauses: (String) -> String
+
+    class CaseClauses < Herb::Visitor
+      # : (Herb::AST::ERBCaseNode) -> void
+      def visit_erb_case_node: (Herb::AST::ERBCaseNode) -> void
+
+      # : (Herb::AST::ERBCaseMatchNode) -> void
+      def visit_erb_case_match_node: (Herb::AST::ERBCaseMatchNode) -> void
+    end
+
     # : (*String, **untyped) -> String
     def self.run: (*String, **untyped) -> String
   end

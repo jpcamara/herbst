@@ -253,14 +253,6 @@ module Herbst
         [*comment_nodes(comment), control(block_code(code), keyword(code), children, clauses, depth)]
       end
 
-      # Erubi compiles text between `<% case %>` and the first `<% when %>` into the `case`, which is a
-      # syntax error, so no text follows the `case` tag.
-      #
-      #: (String, Array[Herb::AST::Node], Array[Herbst::Converter::clause], Integer, Integer?) -> Herb::AST::ERBCaseNode
-      def control_case(code, body, clauses, depth, line)
-        super.tap { |node| node.children.reject! { |child| child.is_a?(Herb::AST::HTMLTextNode) } }
-      end
-
       # Slim accepts the first clause on the `- case` line, as in `- case value when 1`. The lines indented
       # under it are that clause's body, so they move into a clause of their own.
       #
