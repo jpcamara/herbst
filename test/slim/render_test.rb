@@ -125,6 +125,12 @@ class Herbst::Slim::RenderTest < Minitest::Spec
     end
   end
 
+  ["= if value then \"a\" else \"b\"", "= unless value then \"a\"", "= if value"].each do |source|
+    it "renders the output `#{source}` like Slim" do
+      [nil, false, true, "x"].each { |value| assert_renders_like_slim(source, value) }
+    end
+  end
+
   private
 
   def assert_renders_like_slim(source, value)

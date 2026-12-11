@@ -226,8 +226,7 @@ module Herbst
         children = body(content, depth)
 
         if children.empty? && !opens_block?(code)
-          # Slim closes `= if` with an `end` even without content, and the `if` returns nil.
-          return convert_control(item[3], content, [], depth) if code.match?(::Slim::EndInserter::IF_RE)
+          return [*comment_nodes(comment), erb("#{code}; \"\"; end", opening: opening)] if code.match?(::Slim::EndInserter::IF_RE)
 
           return [*comment_nodes(comment), erb(code, opening: opening)]
         end

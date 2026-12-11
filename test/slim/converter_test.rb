@@ -85,7 +85,8 @@ class Herbst::Slim::ConverterTest < Minitest::Spec
   end
 
   it "closes an output if without a body, as Slim does" do
-    assert_equal %(<% if true %><% end %>), slim_to_erb("= if true")
+    assert_equal %(<%= if true; ""; end %>), slim_to_erb("= if true")
+    assert_equal %(<%= if a then "b" else "c"; ""; end %>), slim_to_erb(%(= if a then "b" else "c"))
   end
 
   it "keeps an output block without a body as output" do
